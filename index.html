@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влад & Диана — Свадебное приглашение</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f6f5f8 0%, #dfdae6 100%);
+            color: #4e4554;
+        }
+
+        /* МЯГКИЙ КОНТЕЙНЕР ДЛЯ ПАДАЮЩИХ ЛЕПЕСТКОВ И БЛИКОВ */
+        .falling-container { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            pointer-events: none; 
+            z-index: 2; 
+        }
+        
+        .falling-item { 
+            position: absolute; 
+            top: -30px; 
+            pointer-events: none; 
+            animation: elegantDrift linear infinite; 
+            opacity: 0;
+            user-select: none;
+            color: #bfaec2; /* Нежный лавандово-дымчатый тон */
+        }
+        
+        @keyframes elegantDrift {
+            0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.7); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(105vh) translateX(50px) rotate(140deg) scale(1.1); opacity: 0; }
+        }
+
+        /* ИНТЕРЬЕРНЫЕ СВЕТОВЫЕ БЛИКИ */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glow-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: breatheGlow 8s ease-in-out infinite alternate;
+        }
+        .gc-1 { top: -50px; left: -50px; }
+        .gc-2 { bottom: -50px; right: -50px; animation-delay: -4s; }
+
+        @keyframes breatheGlow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+            100% { transform: scale(1.3) translate(20px, 20px); opacity: 0.6; }
+        }
+
+        .wrapper { 
+            width: 100%; 
+            max-width: 420px; 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 30px 20px; 
+            z-index: 10; 
+        }
+        
+        /* КРАЙНЕ ПЛАВНЫЕ И ПРИЯТНЫЕ ПЕРЕХОДЫ (ЭКРАНЫ) */
+        .screen { display: none; width: 100%; text-align: center; }
+        .screen.active { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            /* Заменили на более глубокую и плавную кривую куб. безье и увеличили время */
+            animation: ultraSmoothFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+        @keyframes ultraSmoothFade { 
+            from { opacity: 0; transform: translateY(30px); filter: blur(8px); } 
+            to { opacity: 1; transform: translateY(0); filter: blur(0); } 
+        }
+
+        /* ЖУРНАЛЬНАЯ СТИЛЬНАЯ ВЕРСТКА */
+        .journal-layout {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 20px 10px;
+        }
+
+        .monogram-text {
+            font-size: 1.6rem;
+            color: #685e73;
+            letter-spacing: 5px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        .divider-line {
+            width: 40px;
+            height: 1px;
+            background: #685e73;
+            margin: 0 auto;
+            opacity: 0.4;
+        }
+
+        .tagline-journal { 
+            font-size: 0.7rem; 
+            letter-spacing: 4px; 
+            color: #83788c; 
+            text-transform: uppercase; 
+            font-family: sans-serif; 
+        }
+
+        .main-title { 
+            font-size: 2.4rem; 
+            font-weight: 400; 
+            color: #2b2430; 
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .btn-journal {
+            background: #685e73;
+            color: #ffffff;
+            border: none;
+            padding: 18px 45px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: sans-serif;
+            margin-top: 10px;
+        }
+        .btn-journal:hover { 
+            background: #544a5e;
+            letter-spacing: 4px;
+        }
+
+        .body-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #595061;
+            padding: 0 10px;
+        }
+        
+        .linear-timer { 
+            border-top: 1px solid rgba(104, 94, 115, 0.2);
+            border-bottom: 1px solid rgba(104, 94, 115, 0.2);
+            padding: 15px 0;
+            margin: 10px 0;
+        }
+        .timer-grid { display: flex; justify-content: space-around; }
+        .timer-item { display: flex; flex-direction: column; }
+        .timer-num { font-size: 1.5rem; color: #2b2430; font-weight: 300; }
+        .timer-label { font-size: 0.6rem; color: #83788c; text-transform: uppercase; font-family: sans-serif; margin-top: 2px; }
+
+        .info-stack { display: flex; flex-direction: column; gap: 25px; text-align: center; }
+        .info-row { padding: 10px 0; }
+        .info-row h4 { 
+            font-size: 0.7rem; 
+            letter-spacing: 3px; 
+            margin-bottom: 8px; 
+            color: #685e73; 
+            text-transform: uppercase; 
+            font-family: sans-serif; 
+        }
+        .info-row p { font-size: 1rem; color: #4e4554; line-height: 1.6; }
+        
+        .map-link {
+            display: inline-block; 
+            color: #685e73; 
+            font-size: 0.75rem; 
+            margin-top: 8px; 
+            text-decoration: none; 
+            font-family: sans-serif;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #685e73;
+            padding-bottom: 2px;
+            transition: opacity 0.3s;
+        }
+        .map-link:hover { opacity: 0.7; }
+
+        .rsvp-block { margin-top: 15px; }
+        .rsvp-choice { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+        .choice-btn { 
+            padding: 14px 30px; 
+            cursor: pointer; 
+            font-size: 0.75rem; 
+            font-weight: bold; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            font-family: sans-serif; 
+            background: transparent;
+        }
+        .btn-accept { background: #685e73; color: #ffffff; border: 1px solid #685e73; }
+        .btn-accept:hover { background: #544a5e; }
+        .btn-decline { color: #83788c; border: 1px solid rgba(104, 94, 115, 0.3); }
+        .btn-decline:hover { background: rgba(0,0,0,0.02); }
+        
+        .status-output { margin-top: 15px; font-size: 0.85rem; display: none; color: #685e73; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <!-- СВЕТОВЫЕ ОБЛАКА НА ФОНЕ -->
+    <div class="ambient-glow">
+        <div class="glow-circle gc-1"></div>
+        <div class="glow-circle gc-2"></div>
+    </div>
+
+    <!-- КОНТЕЙНЕР ДЛЯ ПАДАЮЩИХ ВЕЩЕЙ -->
+    <div class="falling-container" id="falling-space"></div>
+
+    <div class="wrapper">
+        <!-- ЭКРАН 1 -->
+        <div id="scr-envelope" class="screen active">
+            <div class="journal-layout">
+                <div class="monogram-text">V & D</div>
+                <div class="divider-line"></div>
+                <div class="tagline-journal">WEDDING INVITATION</div>
+                <h1 class="main-title" style="margin: 20px 0;">Дорогой Гость</h1>
+                <div>
+                    <button class="btn-journal" onclick="nextScreen()">Открыть</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2 -->
+        <div id="scr-main" class="screen">
+            <div class="journal-layout">
+                <div class="monogram-text">Влад & Диана</div>
+                <div class="tagline-journal">СОХРАНИТЕ ЭТУ ДАТУ</div>
+                
+                <p class="body-text">
+                    В нашей жизни наступает осознанный и самый важный момент. Мы будем искренне рады видеть вас среди наших самых близких гостей.
+                </p>
+                
+                <!-- ЛИНЕЙНЫЙ ТАЙМЕР -->
+                <div class="linear-timer">
+                    <div class="timer-grid">
+                        <div class="timer-item"><span id="days">00</span><span class="timer-label">дн</span></div>
+                        <div class="timer-item"><span id="hours">00</span><span class="timer-label">чс</span></div>
+                        <div class="timer-item"><span id="minutes">00</span><span class="timer-label">мн</span></div>
+                        <div class="timer-item"><span id="seconds">00</span><span class="timer-label">сек</span></div>
+                    </div>
+                </div>
+
+                <!-- БЛОКИ ИНФОРМАЦИИ -->
+                <div class="info-stack">
+                    <div class="info-row">
+                        <h4>ДАТА СУББОТА</h4>
+                        <p><strong>20 Сентября 2027</strong></p>
+                    </div>
+                    
+                    <div class="info-row">
+                        <h4>РАСПИСАНИЕ</h4>
+                        <p>Торжественный Никах — 14:00</p>
+                        <p>Званый Банкет — 18:00</p>
+                    </div>
+
+                    <div class="info-row">
+                        <h4>ЛОКАЦИЯ</h4>
+                        <p>Зал торжеств «Жемчужина»</p>
+                        <p style="font-size: 0.85rem; opacity: 0.7;">г. Ташкент, ул. Навои, д. 12</p>
+                        <a href="https://maps.google.com" target="_blank" class="map-link">ПОСМОТРЕТЬ НА КАРТЕ</a>
+                    </div>
+                </div>
+
+                <!-- RSVP ПОДТВЕРЖДЕНИЕ -->
+                <div class="rsvp-block">
+                    <div class="divider-line" style="margin-bottom: 25px;"></div>
+                    <h4>ПОДТВЕРЖДЕНИЕ</h4>
+                    <p style="font-size: 0.8rem; color: #83788c; margin-top: 5px;">Пожалуйста, ответьте нам до 01.09.2027</p>
+                    <div class="rsvp-choice">
+                        <button class="choice-btn btn-accept" onclick="submitRSVP('Да')">Я приду</button>
+                        <button class="choice-btn btn-decline" onclick="submitRSVP('Нет')">Не смогу</button>
+                    </div>
+                    <div class="status-output" id="status-msg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen() { 
+            document.getElementById('scr-envelope').classList.remove('active'); 
+            document.getElementById('scr-main').classList.add('active'); 
+        }
+
+        function submitRSVP(answer) { 
+            const msg = document.getElementById('status-msg'); 
+            msg.style.display = 'block'; 
+            msg.innerHTML = answer === 'Да' ? "Благодарим! До скорой встречи на торжестве! ✨" : "Очень жаль, нам будет не хватать вас."; 
+        }
+        
+        // Обратный отсчет времени
+        const targetDate = new Date("Sep 20, 2027 14:00:00").getTime();
+        function runTimer() {
+            const diff = targetDate - new Date().getTime();
+            if (diff <= 0) { document.querySelector(".timer-grid").innerHTML = "<div>Рады видеть вас!</div>"; return; }
+            const d = Math.floor(diff/(1000*60*60*24)), h = Math.floor((diff%(1000*60*60*24))/(1000*60*60)), m = Math.floor((diff%(1000*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
+            document.getElementById("days").innerText = String(d).padStart(2,'0'); document.getElementById("hours").innerText = String(h).padStart(2,'0'); document.getElementById("minutes").innerText = String(m).padStart(2,'0'); document.getElementById("seconds").innerText = String(s).padStart(2,'0');
+        }
+        setInterval(runTimer, 1000); runTimer();
+
+        // Скрипт падающих элементов (Лепестки и Искорки)
+        const items = ['🌸', '✧', '░', '❀'];
+
+        function spawnItem() {
+            const space = document.getElementById('falling-space'); if(!space) return;
+            const element = document.createElement('div'); element.className = 'falling-item';
+            element.innerText = items[Math.floor(Math.random() * items.length)];
+            element.style.left = Math.random() * 100 + 'vw'; 
+            element.style.fontSize = (Math.random() * 6 + 12) + 'px'; 
+            
+            const duration = Math.random() * 4 + 7; // Медленное, благородное падение (7-11 секунд)
+            element.style.animationDuration = duration + 's';
+            
+            space.appendChild(element); 
+            setTimeout(() => { element.remove(); }, duration * 1000);
+        }
+        setInterval(spawnItem, 500); // Спокойная частота появления, чтобы не перегружать экран
+    </script>
+</body>
+</html>
